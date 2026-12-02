@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Elegí tu 4° Año · Tecnicaturas EEST N° 9 La Plata</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    html { scroll-behavior: smooth; font-family: 'Roboto', system-ui, -apple-system, sans-serif; }
+    .font-display { font-family: 'Bebas Neue', 'Roboto', sans-serif; letter-spacing: 0.03em; }
+    .slide-enter { animation: slideFade 0.35s ease-out forwards; }
+    @keyframes slideFade {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .bar-fill { transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased selection:bg-[#5289B2] selection:text-white">
+
+  <!-- Top Navbar -->
+  <header class="sticky top-0 z-40 bg-slate-950 border-b-2 border-slate-900">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="#inicio" class="flex items-center gap-2.5 text-white font-bold tracking-tight text-sm sm:text-base">
+        <img src="data:image/png;base64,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" alt="Logo EEST N° 9 La Plata" class="w-10 h-10 object-contain shrink-0" />
+        <span>EEST N° 9 · <span class="text-[#8ec0e4] font-medium">Ciclo Superior</span></span>
+      </a>
+      <nav class="flex items-center gap-2 sm:gap-4 text-xs sm:text-sm font-medium">
+        <a href="#orientaciones" class="text-slate-300 hover:text-white transition-colors px-2 py-1.5">Orientaciones</a>
+        <a href="#futuro" class="hidden sm:inline-block text-slate-300 hover:text-white transition-colors px-2 py-1.5">Salida laboral</a>
+        <a href="#test" class="inline-flex items-center gap-1.5 bg-[#E86A58] hover:bg-[#d95b49] text-white font-bold text-xs px-3.5 py-1.5 rounded-full shadow-md shadow-black/40 border border-white/20 hover:-translate-y-0.5 transition-all">Hacer el test</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="inicio" class="bg-[#5289B2] text-white pt-12 pb-14 sm:pt-16 sm:pb-18 border-b-2 border-slate-900">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center">
+      <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded bg-white text-slate-900 border-2 border-slate-900 text-xs sm:text-sm font-bold mb-5">
+        <i data-lucide="compass" class="w-4 h-4 text-[#E86A58]"></i>
+        Inscripción 4° Año · Información para familias y estudiantes
+      </span>
+      <h1 class="font-display text-4xl sm:text-6xl leading-none max-w-3xl mx-auto text-white drop-shadow-sm">
+        ¿QUÉ TECNICATURA VAS A ELEGIR PARA TU FUTURO EN 4° AÑO?
+      </h1>
+      <p class="mt-4 text-white/95 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed font-normal">
+        Conocé las tres especialidades de la escuela, descubrí cómo es el día a día en cada taller y hacé el test de 2 minutos para ver cuál se adapta mejor a lo que te gusta crear y proyectar.
+      </p>
+      <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+        <a href="#test" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-md bg-[#E86A58] hover:bg-[#d95b49] border-2 border-slate-900 text-white font-bold text-base shadow-md transition-colors">
+          <i data-lucide="compass" class="w-5 h-5"></i>
+          Descubrir mi tecnicatura ideal
+        </a>
+        <a href="#orientaciones" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-md bg-white hover:bg-slate-100 border-2 border-slate-900 text-slate-900 font-bold text-base shadow-md transition-colors">
+          <i data-lucide="layers" class="w-5 h-5 text-[#5289B2]"></i>
+          Ver las 3 orientaciones
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slides / Carousel Section -->
+  <section id="orientaciones" class="py-12 sm:py-16 max-w-5xl mx-auto px-4 sm:px-6">
+    <div class="text-center mb-8">
+      <h2 class="font-display text-3xl sm:text-4xl text-slate-900">Las 3 tecnicaturas</h2>
+      <p class="mt-2 text-slate-600 text-sm sm:text-base max-w-2xl mx-auto">
+        Deslizá o tocá cada pestaña para comparar qué se hace en cada taller y en qué áreas podés trabajar al egresar.
+      </p>
+    </div>
+
+    <!-- Track Selector Tabs -->
+    <div class="flex flex-wrap items-center justify-center gap-2.5 mb-6" role="tablist" aria-label="Selector de tecnicaturas">
+      <button type="button" data-slide="0" class="slide-tab flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-md font-bold text-sm transition-all border-2">
+        <i data-lucide="layers" class="w-4 h-4"></i>
+        <span>Multimedios</span>
+      </button>
+      <button type="button" data-slide="1" class="slide-tab flex items-center gap-2 px-4 py-2.5 rounded-md font-bold text-sm transition-all border-2">
+        <i data-lucide="terminal" class="w-4 h-4"></i>
+        <span>Programación</span>
+      </button>
+      <button type="button" data-slide="2" class="slide-tab flex items-center gap-2 px-4 py-2.5 rounded-md font-bold text-sm transition-all border-2">
+        <i data-lucide="cpu" class="w-4 h-4"></i>
+        <span>Informática</span>
+      </button>
+    </div>
+
+    <!-- Slide Viewport -->
+    <div id="slide-container" class="relative"></div>
+
+    <!-- Slide Controls -->
+    <div class="mt-5 flex items-center justify-between">
+      <button type="button" id="prev-slide" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 font-semibold text-sm shadow-sm transition-all">
+        <i data-lucide="chevron-left" class="w-4 h-4"></i>
+        Anterior
+      </button>
+      <div class="flex items-center gap-2" id="slide-dots"></div>
+      <button type="button" id="next-slide" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 font-semibold text-sm shadow-sm transition-all">
+        Siguiente
+        <i data-lucide="chevron-right" class="w-4 h-4"></i>
+      </button>
+    </div>
+  </section>
+
+  <!-- Future & Impact Section -->
+  <section id="futuro" class="py-12 sm:py-16 bg-[#5289B2] text-white border-y-2 border-slate-900">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <div class="mb-8 text-center sm:text-left">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-white text-slate-900 border-2 border-slate-900 text-xs font-bold uppercase tracking-wider mb-3">
+          <i data-lucide="trending-up" class="w-4 h-4 text-[#5289B2]"></i>
+          Proyección laboral y futuro
+        </span>
+        <h2 class="font-display text-3xl sm:text-4xl leading-none text-white">
+          ¿Qué lugar ocupa cada tecnicatura en el mundo actual?
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="rounded-lg bg-white text-slate-800 border-2 border-slate-900 p-6 flex flex-col justify-between shadow-md">
+          <div>
+            <h3 class="font-display text-2xl text-slate-900 mb-2 flex items-center gap-2">
+              <i data-lucide="layers" class="w-5 h-5 text-[#5289B2] shrink-0"></i>
+              <span>Multimedios</span>
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              Integra múltiples tecnologías digitales en un solo perfil: desarrollo web interactivo, diseño de interfaces (UX/UI), videojuegos, modelado 3D y producción digital. Forma técnicos versátiles preparados para crear productos completos en la industria tecnológica actual, estudios digitales y proyectos propios.
+            </p>
+          </div>
+        </div>
+
+        <div class="rounded-lg bg-white text-slate-800 border-2 border-slate-900 p-6 flex flex-col justify-between shadow-md">
+          <div>
+            <h3 class="font-display text-2xl text-slate-900 mb-2 flex items-center gap-2">
+              <i data-lucide="terminal" class="w-5 h-5 text-[#5289B2] shrink-0"></i>
+              <span>Programación</span>
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              Aporta la base analítica para el desarrollo de software de gestión, arquitectura backend y administración de bases de datos. Es un campo centrado en la lógica interna de los sistemas para empresas que requieren mantenimiento de código estructurado.
+            </p>
+          </div>
+        </div>
+
+        <div class="rounded-lg bg-white text-slate-800 border-2 border-slate-900 p-6 flex flex-col justify-between shadow-md">
+          <div>
+            <h3 class="font-display text-2xl text-slate-900 mb-2 flex items-center gap-2">
+              <i data-lucide="cpu" class="w-5 h-5 text-[#5289B2] shrink-0"></i>
+              <span>Informática</span>
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              Prepara para sostener el funcionamiento físico y operativo de oficinas, escuelas y organizaciones mediante armado y reparación de equipos, configuración de redes locales y soporte técnico de infraestructura.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Vocational Test Section -->
+  <section id="test" class="py-14 sm:py-20 max-w-3xl mx-auto px-4 sm:px-6">
+    <div class="text-center mb-8">
+      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-[#5289B2]/15 border border-[#5289B2]/40 text-slate-900 text-xs font-bold mb-3">
+        <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+        Test Vocacional Interactivo
+      </span>
+      <h2 class="font-display text-3xl sm:text-4xl text-slate-900">¿Cuál es tu tecnicatura ideal?</h2>
+      <p class="mt-2 text-slate-600 text-sm sm:text-base">
+        Respondé 7 situaciones cotidianas (podés hacerlo en familia) y mirá tu porcentaje de afinidad con cada orientación.
+      </p>
+    </div>
+
+    <div id="quiz-card" class="bg-white rounded-lg shadow-lg border-2 border-slate-900 p-6 sm:p-8">
+      <!-- Dynamic Quiz Content -->
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-slate-950 text-slate-400 py-8 border-t border-slate-800 text-center text-xs sm:text-sm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <p class="font-medium text-slate-300">EEST N° 9 · La Plata, Provincia de Buenos Aires</p>
+      <p>Consultas de inscripción y orientaciones: <a href="mailto:tecnica9laplata@abc.gob.ar" class="text-cyan-300 hover:underline">tecnica9laplata@abc.gob.ar</a></p>
+    </div>
+  </footer>
+
+
+  <script>
+    const slides = [
+      {
+        id: 'multimedios',
+        badge: 'Orientación Tecnológica y Diseño Digital',
+        title: 'Técnico en Multimedios',
+        subtitle: 'Integración de tecnologías digitales, interactividad y diseño',
+        description: 'Combina distintas tecnologías digitales de vanguardia en un mismo recorrido: desarrollo web interactivo, diseño de videojuegos, modelado y animación 3D, diseño de interfaces (UX/UI) y producción sonora y visual.',
+        tags: [
+          'Desarrollo Web Interactivo',
+          'Diseño de Videojuegos',
+          'Modelado y Animación 3D',
+          'Diseño UX/UI y Sonido Digital'
+        ],
+        idealFor: 'Querés dominar herramientas tecnológicas diversas para construir productos digitales completos —desde una web o app interactiva hasta un videojuego o entorno 3D— integrando lógica, diseño e innovación.',
+        careers: [
+          'Desarrollo web interactivo, diseño UX/UI y productos digitales',
+          'Estudios de videojuegos, modelado 3D y animación digital',
+          'Áreas de tecnología creativa, innovación y emprendimientos digitales propios'
+        ]
+      },
+      {
+        id: 'programacion',
+        badge: 'Orientación Lógica y Sistemas',
+        title: 'Técnico en Programación',
+        subtitle: 'Lógica, código y sistemas internos',
+        description: 'Enfocada en lógica pura, algoritmos, bases de datos y arquitectura de software. Implica horas de concentración individual frente a la pantalla escribiendo líneas de código y resolviendo fallas internas.',
+        tags: [
+          'Algoritmos y Lógica',
+          'Bases de Datos',
+          'Arquitectura Backend',
+          'Depuración de Código'
+        ],
+        idealFor: 'Disfrutás la matemática abstracta, los acertijos lógicos y trabajar de manera metódica siguiendo reglas técnicas estrictas.',
+        careers: [
+          'Programación de sistemas de gestión y backend',
+          'Mantenimiento de código y bases de datos',
+          'Análisis técnico y control de calidad de software'
+        ]
+      },
+      {
+        id: 'informatica',
+        badge: 'Orientación Hardware y Redes',
+        title: 'Técnico en Informática Personal y Profesional',
+        subtitle: 'Equipos, redes e infraestructura',
+        description: 'Orientada al funcionamiento físico y lógico de las computadoras: armado y reparación de equipos, instalación de sistemas operativos, cableado, servidores y seguridad de redes.',
+        tags: [
+          'Hardware y Armado de PC',
+          'Redes y Cableado',
+          'Sistemas Operativos',
+          'Soporte Técnico'
+        ],
+        idealFor: 'Preferís desarmar equipos, entender cómo se conectan las redes por dentro y resolver fallas técnicas concretas de funcionamiento.',
+        careers: [
+          'Soporte técnico en empresas, escuelas y oficinas',
+          'Mantenimiento y reparación de equipamiento informático',
+          'Administración de redes locales e infraestructura IT'
+        ]
+      }
+    ];
+
+    const questions = [
+      {
+        q: '1. Si tenés que armar un proyecto con compañeros para mostrar en la escuela, ¿qué parte te entusiasma más?',
+        options: [
+          { text: 'Diseñar la estética, editar un video, armar un juego o crear la web interactiva para que impacte', track: 'multimedios', interest: 'crear proyectos visuales, audiovisuales o interactivos' },
+          { text: 'Escribir la lógica interna del código y verificar que cada función matemática responda sin errores', track: 'programacion', interest: 'resolver lógica pura y programar estructuras internas' },
+          { text: 'Conectar las computadoras, armar la red y asegurar que todos los equipos funcionen sin fallas', track: 'informatica', interest: 'armar equipos, redes y soporte técnico' }
+        ]
+      },
+      {
+        q: '2. Cuando usás un videojuego o una aplicación nueva en el celular, ¿qué es lo primero que mirás?',
+        options: [
+          { text: 'Los gráficos, el modelado 3D, las animaciones, la música y qué tan atractiva es la experiencia', track: 'multimedios', interest: 'el diseño de videojuegos, la animación y la experiencia visual' },
+          { text: 'Cómo estará armada la base de datos y las reglas lógicas que corren por detrás', track: 'programacion', interest: 'la arquitectura de software y bases de datos' },
+          { text: 'Cuánta memoria RAM consume y si el dispositivo responde rápido sin recalentar', track: 'informatica', interest: 'el rendimiento del hardware y los sistemas operativos' }
+        ]
+      },
+      {
+        q: '3. ¿Cómo te imaginás pasando una tarde de taller en 4° año?',
+        options: [
+          { text: 'Alternando entre diseño digital, edición de sonido/video, animación y trabajo creativo en equipo', track: 'multimedios', interest: 'trabajar de forma dinámica combinando imagen, sonido y diseño' },
+          { text: 'En silencio, concentrado frente a líneas de código resolviendo un algoritmo complejo', track: 'programacion', interest: 'concentrarte en algoritmos y depuración de código' },
+          { text: 'Probando componentes, configurando redes y diagnosticando fallas en computadoras', track: 'informatica', interest: 'diagnosticar hardware y configurar redes' }
+        ]
+      },
+      {
+        q: '4. Un emprendimiento del barrio te pide ayuda para crecer en el mundo digital. ¿Qué les ofrecés?',
+        options: [
+          { text: 'Crearles su identidad visual, un sitio web atractivo, fotos, videos y contenido que conecte con la gente', track: 'multimedios', interest: 'la comunicación digital y el diseño web atractivo' },
+          { text: 'Programarles un sistema interno de control de stock y facturación en consola o servidor', track: 'programacion', interest: 'desarrollar sistemas internos de gestión' },
+          { text: 'Instalarles las PC del local, configurar el router y hacer copias de seguridad', track: 'informatica', interest: 'instalar infraestructura informática y seguridad de equipos' }
+        ]
+      },
+      {
+        q: '5. Si tuvieras que elegir un taller extra gratuito para hacer este mes, ¿cuál elegís?',
+        options: [
+          { text: 'Modelado 3D, animación digital y creación de personajes para videojuegos', track: 'multimedios', interest: 'el modelado y la animación digital' },
+          { text: 'Estructuras de datos, lógica matemática y programación backend', track: 'programacion', interest: 'la lógica matemática y el desarrollo backend' },
+          { text: 'Armado de servidores, redes Linux y mantenimiento de hardware', track: 'informatica', interest: 'la administración de servidores y redes' }
+        ]
+      },
+      {
+        q: '6. ¿Qué tipo de resultado te da más satisfacción cuando terminás un trabajo?',
+        options: [
+          { text: 'Ver que la gente lo mira, lo escucha, lo juega o lo comparte porque comunica algo fuerte', track: 'multimedios', interest: 'construir piezas comunicacionales que generen impacto en las personas' },
+          { text: 'Ver que un programa largo compila sin errores y procesa miles de datos en milisegundos', track: 'programacion', interest: 'optimizar procesos lógicos y código sin errores' },
+          { text: 'Lograr que una computadora que no prendía vuelva a funcionar perfecto', track: 'informatica', interest: 'reparar y poner a punto equipamiento físico' }
+        ]
+      },
+      {
+        q: '7. Pensando en tu futuro trabajo, ¿qué valorás más?',
+        options: [
+          { text: 'Tener un perfil versátil que combine tecnología, creatividad y comunicación para distintos rubros', track: 'multimedios', interest: 'tener una salida laboral versátil entre la tecnología y la creatividad' },
+          { text: 'Especializarme en reglas técnicas estrictas y desarrollo de software puro', track: 'programacion', interest: 'especializarte en desarrollo de software puro' },
+          { text: 'Trabajar en soporte técnico, redes y mantenimiento de sistemas en organizaciones', track: 'informatica', interest: 'trabajar en soporte técnico y redes' }
+        ]
+      }
+    ];
+
+    const trackMeta = {
+      multimedios: {
+        name: 'Técnico en Multimedios',
+        color: 'text-[#5289B2]',
+        bar: 'bg-[#5289B2]',
+        badge: 'bg-[#5289B2]/15 border border-[#5289B2]/40 text-slate-900',
+        closing: 'Es la orientación pensada para quienes buscan integrar distintas tecnologías digitales —desarrollo web interactivo, diseño de videojuegos, modelado 3D y diseño de interfaces— para construir productos digitales completos con amplia proyección laboral.'
+      },
+      programacion: {
+        name: 'Técnico en Programación',
+        color: 'text-slate-800',
+        bar: 'bg-slate-700',
+        badge: 'bg-slate-200 text-slate-800',
+        closing: 'Es una orientación enfocada en la lógica abstracta, los algoritmos y el desarrollo de sistemas internos. Si también te atrae lo visual o los videojuegos, recordá que Multimedios integra programación web y creación digital.'
+      },
+      informatica: {
+        name: 'Técnico en Informática Personal y Profesional',
+        color: 'text-slate-800',
+        bar: 'bg-slate-500',
+        badge: 'bg-slate-200 text-slate-800',
+        closing: 'Es una orientación técnica centrada en el hardware, las redes y el soporte de equipos. Si además te gustaría diseñar y producir contenido digital, vale la pena mirar también la propuesta de Multimedios.'
+      }
+    };
+
+    let activeSlide = 0;
+    let currentStep = 0;
+    let answers = [];
+    let shuffledQuestions = [];
+    let lastResultSummary = '';
+
+    function shuffleOptions() {
+      shuffledQuestions = questions.map(item => {
+        const opts = [...item.options];
+        for (let i = opts.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [opts[i], opts[j]] = [opts[j], opts[i]];
+        }
+        return { q: item.q, options: opts };
+      });
+    }
+
+    function renderSlides() {
+      const container = document.getElementById('slide-container');
+      const s = slides[activeSlide];
+
+      container.innerHTML = `
+        <div class="slide-enter rounded-lg bg-white text-slate-800 p-6 sm:p-9 shadow-md border-2 border-slate-900">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-[#5289B2]/15 border border-[#5289B2]/40 text-slate-900 text-xs font-bold">
+              ${s.badge}
+            </span>
+            <span class="text-xs font-semibold text-slate-400">Slide ${activeSlide + 1} de 3</span>
+          </div>
+          <h3 class="font-display text-3xl sm:text-4xl text-slate-900">${s.title}</h3>
+          <p class="text-[#5289B2] font-bold text-sm sm:text-base mt-1">${s.subtitle}</p>
+          <p class="mt-3 text-slate-600 text-sm sm:text-base leading-relaxed max-w-3xl">${s.description}</p>
+
+          <div class="mt-5 flex flex-wrap gap-2">
+            ${s.tags.map(t => `<span class="px-3 py-1.5 rounded bg-slate-100 border border-slate-300 text-xs sm:text-sm font-semibold text-slate-700">${t}</span>`).join('')}
+          </div>
+
+          <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="rounded-md bg-slate-50 border border-slate-300 p-4 sm:p-5">
+              <h4 class="font-bold text-slate-900 text-sm mb-1.5">¿Para quién es ideal?</h4>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${s.idealFor}</p>
+            </div>
+            <div class="rounded-md bg-slate-50 border border-slate-300 p-4 sm:p-5">
+              <h4 class="font-bold text-slate-900 text-sm mb-1.5">Salidas laborales</h4>
+              <ul class="space-y-1.5 text-xs sm:text-sm text-slate-600">
+                ${s.careers.map(c => `<li class="flex items-start gap-2"><span class="text-[#5289B2] font-bold">•</span><span>${c}</span></li>`).join('')}
+              </ul>
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.querySelectorAll('.slide-tab').forEach((btn, idx) => {
+        if (idx === activeSlide) {
+          btn.className = 'slide-tab flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-md font-bold text-sm transition-all border-2 bg-slate-900 text-white border-slate-900 shadow-md';
+        } else {
+          btn.className = 'slide-tab flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-md font-bold text-sm transition-all border-2 bg-white text-slate-700 border-slate-300 hover:border-slate-900 hover:bg-slate-50';
+        }
+      });
+
+      const dots = document.getElementById('slide-dots');
+      dots.innerHTML = slides.map((_, idx) => `
+        <button type="button" aria-label="Ir al slide ${idx + 1}" data-dot="${idx}" class="h-2.5 rounded-full transition-all ${idx === activeSlide ? 'w-7 bg-slate-900' : 'w-2.5 bg-slate-300 hover:bg-slate-400'}"></button>
+      `).join('');
+
+      dots.querySelectorAll('[data-dot]').forEach(d => {
+        d.addEventListener('click', () => {
+          activeSlide = Number(d.dataset.dot);
+          renderSlides();
+        });
+      });
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderQuiz() {
+      const card = document.getElementById('quiz-card');
+
+      if (currentStep >= shuffledQuestions.length) {
+        renderResult(card);
+        return;
+      }
+
+      const item = shuffledQuestions[currentStep];
+      const pct = Math.round(((currentStep) / shuffledQuestions.length) * 100);
+
+      card.innerHTML = `
+        <div class="mb-6">
+          <div class="flex items-center justify-between text-xs font-bold text-slate-500 mb-2">
+            <span>Pregunta ${currentStep + 1} de ${shuffledQuestions.length}</span>
+            <span>${pct}% completado</span>
+          </div>
+          <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+            <div class="h-full bg-[#5289B2] rounded transition-all duration-300" style="width: ${pct}%"></div>
+          </div>
+        </div>
+        <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 mb-5 leading-snug">${item.q}</h3>
+        <div class="space-y-3">
+          ${item.options.map((opt, i) => `
+            <button type="button" data-opt="${i}" class="w-full text-left p-4 rounded-md border-2 border-slate-300 hover:border-[#5289B2] hover:bg-[#5289B2]/5 transition-all flex items-start gap-3 group">
+              <span class="w-7 h-7 rounded-lg bg-slate-100 group-hover:bg-[#5289B2] group-hover:text-white text-slate-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5 transition-colors">
+                ${String.fromCharCode(65 + i)}
+              </span>
+              <span class="text-sm sm:text-base font-medium text-slate-800 leading-snug">${opt.text}</span>
+            </button>
+          `).join('')}
+        </div>
+        <div class="mt-6 flex items-center justify-between">
+          <button type="button" id="quiz-back" class="text-sm font-semibold text-slate-500 hover:text-slate-800 ${currentStep === 0 ? 'invisible' : ''}">
+            ← Volver a la anterior
+          </button>
+          <span class="text-xs text-slate-400">Elegí una opción para continuar</span>
+        </div>
+      `;
+
+      card.querySelectorAll('[data-opt]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const optIdx = Number(btn.dataset.opt);
+          answers[currentStep] = item.options[optIdx];
+          currentStep++;
+          renderQuiz();
+        });
+      });
+
+      const backBtn = document.getElementById('quiz-back');
+      if (backBtn) {
+        backBtn.addEventListener('click', () => {
+          if (currentStep > 0) {
+            currentStep--;
+            renderQuiz();
+          }
+        });
+      }
+    }
+
+    function renderResult(card) {
+      const counts = { multimedios: 0, programacion: 0, informatica: 0 };
+      answers.forEach(a => { counts[a.track]++; });
+
+      const total = answers.length || 1;
+      const results = Object.keys(counts).map(key => ({
+        key,
+        count: counts[key],
+        pct: Math.round((counts[key] / total) * 100)
+      })).sort((a, b) => {
+        if (b.pct !== a.pct) return b.pct - a.pct;
+        if (a.key === 'multimedios') return -1;
+        if (b.key === 'multimedios') return 1;
+        return 0;
+      });
+
+      const winner = results[0];
+      const meta = trackMeta[winner.key];
+
+      const winnerInterests = answers
+        .filter(a => a.track === winner.key)
+        .map(a => a.interest);
+
+      const fallbackInterests = answers.map(a => a.interest);
+      const chosenList = (winnerInterests.length >= 2 ? winnerInterests : fallbackInterests).slice(0, 3);
+
+      let interestsSentence = '';
+      if (chosenList.length === 1) {
+        interestsSentence = chosenList[0];
+      } else if (chosenList.length === 2) {
+        interestsSentence = `${chosenList[0]} y ${chosenList[1]}`;
+      } else {
+        interestsSentence = `${chosenList[0]}, ${chosenList[1]} y ${chosenList[2]}`;
+      }
+
+      lastResultSummary = `Resultado del Test Vocacional (EEST N° 9): ${winner.pct}% ${meta.name} (${results.map(r => `${r.pct}% ${trackMeta[r.key].name}`).join(' · ')}). Intereses elegidos: ${interestsSentence}.`;
+
+      card.innerHTML = `
+        <div class="slide-enter">
+          <div class="text-center mb-6">
+            <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded ${meta.badge} text-xs font-extrabold mb-3">
+              ${winner.pct}% de tus respuestas se vinculan con esta orientación
+            </span>
+            <h3 class="font-display text-3xl sm:text-4xl text-slate-900">
+              Tu tecnicatura es: <span class="${meta.color}">${meta.name}</span>
+            </h3>
+          </div>
+
+          <!-- Dynamic Personalized Description -->
+          <div class="rounded-md bg-slate-50 border border-slate-300 p-5 mb-6">
+            <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+              Según lo que elegiste en el test, te interesa <strong class="text-slate-900">${interestsSentence}</strong>. ${meta.closing}
+            </p>
+          </div>
+
+          <!-- Percentage Bars -->
+          <div class="space-y-3.5 mb-7">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500">Desglose de afinidad</h4>
+            ${results.map(r => `
+              <div>
+                <div class="flex justify-between text-xs sm:text-sm font-bold text-slate-800 mb-1">
+                  <span>${trackMeta[r.key].name}</span>
+                  <span>${r.pct}%</span>
+                </div>
+                <div class="w-full h-3 bg-slate-200 rounded overflow-hidden">
+                  <div class="bar-fill h-full ${trackMeta[r.key].bar} rounded" style="width: 0%" data-target="${r.pct}%"></div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="mt-6 text-center">
+            <button type="button" id="restart-quiz" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm transition-all">
+              <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+              Volver a hacer el test
+            </button>
+          </div>
+        </div>
+      `;
+
+      requestAnimationFrame(() => {
+        card.querySelectorAll('.bar-fill').forEach(bar => {
+          bar.style.width = bar.dataset.target;
+        });
+      });
+
+      if (winner.key === 'multimedios' && typeof confetti === 'function') {
+        try {
+          confetti({ particleCount: 70, spread: 65, origin: { y: 0.65 } });
+        } catch (e) {}
+      }
+
+      document.getElementById('restart-quiz').addEventListener('click', () => {
+        currentStep = 0;
+        answers = [];
+        shuffleOptions();
+        renderQuiz();
+      });
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+
+    // Event bindings
+    document.querySelectorAll('.slide-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeSlide = Number(btn.dataset.slide);
+        renderSlides();
+      });
+    });
+
+    document.getElementById('prev-slide').addEventListener('click', () => {
+      activeSlide = (activeSlide - 1 + slides.length) % slides.length;
+      renderSlides();
+    });
+
+    document.getElementById('next-slide').addEventListener('click', () => {
+      activeSlide = (activeSlide + 1) % slides.length;
+      renderSlides();
+    });
+
+
+    shuffleOptions();
+    renderSlides();
+    renderQuiz();
+    if (window.lucide) lucide.createIcons();
+  </script>
+</body>
+</html>
